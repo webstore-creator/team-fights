@@ -25,8 +25,12 @@ right alongside your existing music.mp3:
   - package.json  (new)
   - music.mp3     (keep your existing file)
 
-Deploy the GitHub repo on Render.com (Free Web Service) and open
-your Render link on your phone in Mobile Gaming mode!
+DEPLOY ON RENDER:
+1. Push or merge the repository to GitHub.
+2. In Render, choose New > Blueprint and connect this repository.
+   Render uses render.yaml to install dependencies and start the Node
+   server, which also serves the website.
+3. Open the public Render URL on your phone in Mobile Gaming mode.
 
 TIKTOK CHAT:
 The Node server must be running on a public HTTPS host. Open the hosted
@@ -36,6 +40,7 @@ LIVE chat to claim that color. If the site and Node server are deployed
 together, leave "Server URL" blank; the site connects to its own host.
 If they are hosted separately, put the Node server's public URL in
 "Server URL". A static GitHub Pages URL alone cannot run the TikTok relay.
+With the Render setup above, leave "Server URL" blank.
 
 FULL SCREEN:
 The page requests a screen wake lock when immersive/full-screen mode starts
