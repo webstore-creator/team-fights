@@ -470,4 +470,49 @@ if(localStorage.getItem("tt_user")) $("#ttUser").value = localStorage.getItem("t
 if(localStorage.getItem("tt_server")) $("#ttServer").value = localStorage.getItem("tt_server");
 
 layoutChamber();reset();requestAnimationFrame(step);
+ <script>
+  let wakeLock = null;
+
+  async function keepScreenAwake() {
+    if (!("wakeLock" in navigator) || wakeLock) return;
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => {
+        wakeLock = null;
+      });
+    } catch (err) {
+      // Often fails if battery saver mode is on or tab isn't visible
+      console.warn("Wake Lock failed:", err.message);
+    }
+  }
+
+  function releaseScreenWakeLock() {
+    if (wakeLock) {
+      wakeLock.release();
+      wakeLock = null;
+    }
+  }
+
+  function syncWakeLockWithFullscreen() {
+    const isFullscreen = Boolean(
+      document.fullscreenElement || document.webkitFullscreenElement
+    );
+    if (isFullscreen) {
+      keepScreenAwake();
+    } else {
+      releaseScreenWakeLock();
+    }
+  }
+
+  // Turn Wake Lock on/off when entering or leaving fullscreen
+  document.addEventListener("fullscreenchange", syncWakeLockWithFullscreen);
+  document.addEventListener("webkitfullscreenchange", syncWakeLockWithFullscreen);
+
+  // Re-request Wake Lock if the user switches apps and comes back while fullscreen
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      syncWakeLockWithFullscreen();
+    }
+  });
+</script>
 </script></body></html>
