@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12"><title>COLOR CLASH — v0.2</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111a29;--line:#263650;--muted:#91a0b8;--txt:#f1f5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#202d59,transparent 55%),var(--bg);color:var(--txt);font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.17em;color:#a9baff}.tag{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:#aab9d2;font-size:11px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1;margin:0 0 8px;letter-spacing:-.04em}.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}.panel{background:linear-gradient(145deg,#131e30,#0d1420);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:0 14px 40px #0005}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.eyebrow{font-size:10px;letter-spacing:.14em;font-weight:850;color:#92a6c8}.muted{color:var(--muted);font-size:11px}
+.board{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;background:#060a11;border:1px solid #293650;border-radius:10px;padding:4px;aspect-ratio:1.65}.tile{border-radius:2px;min-width:0;min-height:9px;transition:background .18s}.tile.changed{animation:pop .35s}@keyframes pop{50%{filter:brightness(1.8);transform:scale(1.08)}}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:10px}.legend div{background:#0a111d;border:1px solid #22304a;border-radius:8px;padding:6px;font-size:10px;display:flex;gap:5px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;flex:none}.legend b{margin-left:auto;font-variant-numeric:tabular-nums}
+.side{display:flex;flex-direction:column;gap:12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.stat{background:#09111d;border:1px solid #22314b;border-radius:10px;padding:9px}.stat strong{display:block;font-size:21px}.stat span{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.ballbox{height:125px;border-radius:12px;background:radial-gradient(ellipse,#182642,#080e18);border:1px solid #293b59;position:relative;overflow:hidden;margin:8px 0}.ball{position:absolute;width:13px;height:13px;border-radius:50%;box-shadow:0 0 14px currentColor;animation:bounce 2.4s ease-in-out infinite alternate}.ball:nth-child(2){animation-delay:-.7s}.ball:nth-child(3){animation-delay:-1.3s}.ball:nth-child(4){animation-delay:-1.8s}@keyframes bounce{0%{left:8%;top:15%}25%{left:72%;top:60%}50%{left:40%;top:8%}75%{left:88%;top:22%}100%{left:18%;top:70%}}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.actions button,.controls button{border:0;border-radius:9px;padding:10px;color:white;font-weight:800;cursor:pointer;background:#293a5b}.actions button.x2{background:#6540b8}.actions button.release{background:#b64b32}.actions button:active,.controls button:active{transform:scale(.98)}
+select,input{background:#09111d;color:white;border:1px solid #2c3c58;border-radius:9px;padding:10px;min-width:0;width:100%;font:inherit}.row{display:flex;gap:7px}.row button{white-space:nowrap;border:0;border-radius:9px;background:#657cff;color:white;font-weight:800;padding:0 13px}
+.controls{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.controls button.primary{background:linear-gradient(120deg,#617cff,#9866ff)}.controls button.reset{background:#25334d}
+.feed{max-height:135px;overflow:auto;display:flex;flex-direction:column;gap:5px}.event{font-size:11px;background:#09111d;border:1px solid #1e2b40;border-radius:8px;padding:7px;color:#cbd6e8}.winner{display:none;text-align:center;padding:13px;border:1px solid #ffffff33;border-radius:12px;margin-top:10px;background:#1a2640}.winner strong{font-size:22px;display:block}.winner .count{font-size:34px;font-weight:950}
+.note{color:var(--muted);font-size:10px;margin:8px 0 0}.foot{text-align:center;color:#65748d;font-size:10px;margin:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.board{aspect-ratio:1.12}.legend{grid-template-columns:repeat(3,1fr)}.side{display:grid;grid-template-columns:1fr 1fr}.side .wide{grid-column:1/-1}}
+@media(max-width:480px){.wrap{padding:12px}.side{grid-template-columns:1fr}.side .wide{grid-column:auto}.legend{grid-template-columns:repeat(3,1fr)}.board{gap:1px;padding:3px}}
+</style></head>
+<body><div class="wrap">
+<div class="top"><div class="brand">◈ COLOR CLASH</div><div class="tag">PROTOTYPE 0.2 · 24 TEAMS</div></div>
+<h1>Own the entire board.</h1><p class="sub">X2 doubles that color's stored balls. R releases only that color. Captured tiles can be taken back.</p>
+<div class="grid">
+<main class="panel">
+ <div class="heading"><div><div class="eyebrow">TERRITORY BOARD · 24 × 14</div><div class="muted" id="state">READY · DEMO CONTROLS</div></div><div class="tag" id="moves">0 moves</div></div>
+ <div class="board" id="board"></div><div class="legend" id="legend"></div>
+ <div class="winner" id="winner"><div class="eyebrow">ROUND WINNER</div><strong id="winnerName"></strong><div class="count" id="timer">30</div><div class="muted">Next round starts in</div></div>
+ <div class="controls"><button class="primary" id="start">Start round</button><button id="pause">Pause</button><button class="reset" id="reset">Reset round</button></div>
+</main>
+<aside class="side">
+ <section class="panel">
+  <div class="heading"><div class="eyebrow">BALL CHAMBER</div><span class="tag">SIMULATED</span></div>
+  <div class="ballbox" id="balls"></div>
+  <div class="muted">Selected color storage</div><div class="stats"><div class="stat"><strong id="stored">0</strong><span>STORED BALLS</span></div><div class="stat"><strong id="owned">0%</strong><span>BOARD OWNED</span></div></div>
+  <p class="note">Choose a color, then test X2 or R. The chamber animation is decorative in this prototype.</p>
+ </section>
+ <section class="panel">
+  <div class="heading"><div class="eyebrow">COLOR CONTROL</div><span class="muted">1–24</span></div>
+  <select id="teamSelect"></select><div class="actions" style="margin-top:8px"><button class="x2" id="double">X2</button><button class="release" id="release">R · RELEASE</button><button id="add">+1 BALL</button></div>
+  <p class="note">+1 BALL simulates a new ball entering storage. X2 doubles the entire selected color's stored quantity. R fires only that color.</p>
+ </section>
+ <section class="panel wide">
+  <div class="heading"><div class="eyebrow">CHAT COMMAND TESTER</div><span class="tag">LOCAL ONLY</span></div>
+  <form class="row" id="form"><input id="cmd" inputmode="numeric" placeholder="Type color number 1–24"><button>Send</button></form>
+  <p class="note">This simulates a numbered chat command; it is not connected to TikTok or online chat.</p>
+ </section>
+ <section class="panel wide"><div class="heading"><div class="eyebrow">ACTIVITY</div><span class="muted" id="eventCount">0 events</span></div><div class="feed" id="feed"><div class="event">System · Ready to start.</div></div></section>
+</aside></div><div class="foot">COLOR CLASH · local browser prototype. Online multiplayer and authorized live-chat integration are future stages.</div></div>
+<script>
+const colors=["#ff4b5c","#ff8b3d","#ffc247","#b5d83b","#54cf62","#22c7a5","#22c8d8","#36a8ff","#5577ff","#795bff","#a34fff","#d64be8","#f04ca8","#d85a72","#a9b9d0","#8d9c55","#a86d42","#3ca1a1","#6d7cf0","#b47cf0","#f08cbb","#e0c65b","#6bc3a0","#9c73ff"];
+const names=["Red","Orange","Gold","Lime","Green","Mint","Cyan","Sky","Blue","Indigo","Violet","Magenta","Pink","Rose","Silver","Olive","Brown","Teal","Periwinkle","Lilac","Blush","Amber","Seafoam","Purple"];
+const W=24,H=14,T=W*H;let owner=[],storage=Array(24).fill(0),running=false,ended=false,moves=0,events=0,roundTimer=null,selected=0;
+const $=s=>document.querySelector(s),board=$("#board");
+function log(s){let f=$("#feed");if(events===0)f.innerHTML="";let d=document.createElement("div");d.className="event";d.textContent=s;f.prepend(d);events++;$("#eventCount").textContent=events+" events";while(f.children.length>8)f.lastChild.remove()}
+function score(){return colors.map((_,i)=>owner.filter(v=>v===i).length)}
+function draw(){board.innerHTML="";owner.forEach((v,i)=>{let d=document.createElement("div");d.className="tile";d.style.background=colors[v];d.title=names[v];board.append(d)});let sc=score();$("#legend").innerHTML="";sc.forEach((n,i)=>{let d=document.createElement("div");d.innerHTML=`<i class="dot" style="background:${colors[i]}"></i><span>${i+1}. ${names[i]}</span><b>${Math.round(n/T*100)}%</b>`;$("#legend").append(d)});$("#owned").textContent=Math.round(sc[selected]/T*100)+"%";$("#stored").textContent=storage[selected].toLocaleString();$("#moves").textContent=moves+" moves"}
+function fresh(){owner=Array(T).fill(-1);for(let i=0;i<24;i++){let x=i%W,y=Math.floor(i/W);owner[y*W+x]=i}storage.fill(0);moves=0;running=false;ended=false;clearInterval(roundTimer);$("#winner").style.display="none";$("#state").textContent="READY · DEMO CONTROLS";draw()}
+function setSelected(){selected=Number($("#teamSelect").value);draw()}
+function capture(n,amount){if(!running||ended){log("Start the round before releasing balls.");return}let count=Math.min(Math.max(1,amount),T);for(let k=0;k<count;k++){let cells=[];for(let i=0;i<T;i++)if(owner[i]===n){let x=i%W,y=Math.floor(i/W);[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].forEach(([a,b])=>{if(a>=0&&a<W&&b>=0&&b<H&&owner[b*W+a]!==n)cells.push(b*W+a)})}if(!cells.length)break;let target=cells[Math.floor(Math.random()*cells.length)];owner[target]=n}moves++;draw();log(`${names[n]} released ${amount} stored ball(s).`);let s=score();if(s[n]===T)win(n)}
+function win(n){if(ended)return;ended=true;running=false;$("#state").textContent="ROUND COMPLETE · WINNER";$("#winner").style.display="block";$("#winnerName").textContent=names[n]+" WINS";$("#winnerName").style.color=colors[n];log(names[n]+" owns every tile — winner!");let left=30;$("#timer").textContent=left;roundTimer=setInterval(()=>{left--;$("#timer").textContent=left;if(left<=0){clearInterval(roundTimer);fresh();running=true;$("#state").textContent="ROUND LIVE · DEMO CONTROLS";log("New round started automatically.")}},1000)}
+for(let i=0;i<24;i++){let o=document.createElement("option");o.value=i;o.textContent=`${i+1} · ${names[i]}`;$("#teamSelect").append(o)}
+$("#teamSelect").addEventListener("change",setSelected);
+$("#add").onclick=()=>{if(!running||ended){log("Start the round first.");return}storage[selected]++;draw();log("Added one "+names[selected]+" ball to storage.")};
+$("#double").onclick=()=>{if(!running||ended){log("Start the round first.");return}if(!storage[selected]){log("No "+names[selected]+" balls stored to double.");return}storage[selected]*=2;draw();log(names[selected]+" X2 · storage doubled to "+storage[selected]+".")};
+$("#release").onclick=()=>{let amount=storage[selected];if(!amount){log("No balls stored for "+names[selected]+".");return}storage[selected]=0;draw();capture(selected,amount)};
+$("#start").onclick=()=>{if(ended)return;running=true;$("#state").textContent="ROUND LIVE · DEMO CONTROLS";log("Round started.")};
+$("#pause").onclick=()=>{running=false;$("#state").textContent="PAUSED";log("Round paused.")};
+$("#reset").onclick=()=>{fresh();log("Round reset.")};
+$("#form").onsubmit=e=>{e.preventDefault();let n=Number($("#cmd").value);$("#cmd").value="";if(!Number.isInteger(n)||n<1||n>24){log("Enter a color number from 1 to 24.");return}selected=n-1;$("#teamSelect").value=selected;storage[selected]++;draw();log("Chat test: color "+n+" received one stored ball.")};
+for(let i=0;i<6;i++){let b=document.createElement("i");b.className="ball";b.style.color=colors[i*4];b.style.background=colors[i*4];b.style.left=(i*15)+"%";b.style.animationDelay=(-i*.37)+"s";$("#balls").append(b)}
+fresh();
+</script></body></html>
