@@ -1,0 +1,50 @@
+================================================================
+COLOR CLASH — TIKTOK LIVE CHAT EDITION (NO CODING SETUP GUIDE)
+================================================================
+
+WHAT THIS DOES:
+- Viewers in your TikTok LIVE chat type any of the 24 color names
+  (Red, Orange, Gold, Lime, Green, Mint, Cyan, Sky, Blue, Indigo,
+  Violet, Magenta, Pink, Rose, Silver, Olive, Brown, Teal,
+  Periwinkle, Lilac, Blush, Amber, Seafoam, Purple).
+- Their TikTok @username immediately appears on top of that cannon
+  and gives that color +1 bonus stored ball!
+- When a color captures all 24 cannons, the Game Over screen crowns
+  "@username (COLOR) WINS".
+
+----------------------------------------------------------------
+IMPORTANT: DON'T FORGET YOUR MUSIC FILE!
+----------------------------------------------------------------
+Copy your original "music.mp3" file into the "color_clash/" folder
+inside this package if you want background music enabled.
+
+----------------------------------------------------------------
+HOW TO HOST IT FOR FREE (NO PC NEEDED WHILE STREAMING)
+----------------------------------------------------------------
+Because this package includes both your website AND the TikTok
+chat reader together, hosting it on Render.com gives you ONE
+single link you can open right on your phone!
+
+1. Create a free account at https://github.com and create a new
+   repository (e.g. "color-clash-live").
+2. Upload ALL files and folders from this zip into that GitHub
+   repository (server.js, package.json, and the color_clash folder).
+3. Go to https://render.com and sign in with your GitHub account.
+4. Click "New +" -> "Web Service" -> select your repository.
+5. Keep all default settings:
+   - Build Command: npm install
+   - Start Command: npm start
+   - Instance Type: Free
+6. Click "Create Web Service" and wait ~2 minutes for it to deploy.
+7. Render will give you a live link (e.g. https://color-clash-live.onrender.com).
+
+----------------------------------------------------------------
+HOW TO STREAM ON YOUR PHONE (MOBILE GAMING MODE)
+----------------------------------------------------------------
+1. Start your TikTok LIVE on your phone in Mobile Gaming mode.
+2. Open your Render link (https://your-app.onrender.com) in your
+   phone's browser.
+3. Leave the "Server URL" box blank (it connects automatically!).
+4. Type your TikTok @username into the box and tap "Connect TikTok".
+5. Tap "Start simulation" and "Full screen" — you're live!
+================================================================
