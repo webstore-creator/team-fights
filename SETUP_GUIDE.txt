@@ -1,0 +1,30 @@
+================================================================
+COLOR CLASH — TIKTOK LIVE v1.1 (GITHUB MAIN BRANCH READY)
+================================================================
+
+WHAT'S NEW IN THIS UPDATE:
+1. MOBILE PORTRAIT & FULLSCREEN LAYOUT:
+   - PC dimensions are 100% untouched.
+   - On mobile portrait (including fullscreen), the Territory Board
+     is much larger on top while the Plinko chamber is compactly
+     scaled at the bottom so both are clearly visible.
+2. VIEWER PROFILE PICTURES (PFPs):
+   - When a viewer claims a color in chat, their TikTok profile
+     picture renders directly inside their cannon's circular base
+     with a colored ring + their @username above it.
+3. EVERY 50 LIKES = +1 BONUS SHOT:
+   - Once a viewer claims a color, every 50 likes they tap on your
+     stream automatically fires a bonus shot from their color's
+     cannon!
+
+WHERE TO PUT THE FILES IN YOUR GITHUB MAIN BRANCH:
+Put all 3 files directly into the ROOT of your GitHub "main" branch
+right alongside your existing music.mp3:
+  - index.html    (replaces your old index.html)
+  - server.js     (new)
+  - package.json  (new)
+  - music.mp3     (keep your existing file)
+
+Deploy the GitHub repo on Render.com (Free Web Service) and open
+your Render link on your phone in Mobile Gaming mode!
+================================================================
