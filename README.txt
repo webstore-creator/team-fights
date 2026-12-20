@@ -14,6 +14,9 @@ v0.20 CHANGES
   The chamber world widens for wide panels so they are filled too (no black bands).
 - FULL SCREEN on phones: uses the real Fullscreen API when available; on iPhone (no API) it falls back to a
   full-window mode. On touch devices an "Exit full screen" button appears in the Pinklo header. PC: Esc.
+- FULL SCREEN also requests the Screen Wake Lock API to keep supported mobile browsers from dimming the
+  display. The browser must support Wake Lock and the page must be open over HTTPS; the browser or
+  battery-saver settings can still revoke it.
 
 v0.19 CHANGES
 - Map balls now bounce off the map border (and corners) instead of being deleted. Straight-line, no gravity;
