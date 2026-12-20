@@ -27,4 +27,19 @@ right alongside your existing music.mp3:
 
 Deploy the GitHub repo on Render.com (Free Web Service) and open
 your Render link on your phone in Mobile Gaming mode!
+
+TIKTOK CHAT:
+The Node server must be running on a public HTTPS host. Open the hosted
+site, enter the LIVE account's TikTok username, and press "Connect TikTok".
+Viewers can then type a color name (for example, "blue") in that account's
+LIVE chat to claim that color. If the site and Node server are deployed
+together, leave "Server URL" blank; the site connects to its own host.
+If they are hosted separately, put the Node server's public URL in
+"Server URL". A static GitHub Pages URL alone cannot run the TikTok relay.
+
+FULL SCREEN:
+The page requests a screen wake lock when immersive/full-screen mode starts
+and re-requests it when you return to the page. Wake Lock is browser- and
+device-dependent and generally requires HTTPS; some browsers do not support
+it, and battery saver may still turn the screen off.
 ================================================================
