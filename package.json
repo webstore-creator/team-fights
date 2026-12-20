@@ -1,0 +1,14 @@
+{
+  "name": "color-clash-tiktok-live",
+  "version": "1.1.0",
+  "description": "Color Clash TikTok LIVE Chat, Likes & Avatar Integration",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "tiktok-live-connector": "^1.2.3"
+  }
+}
